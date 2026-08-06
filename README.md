@@ -1,13 +1,13 @@
-# ✈️ SkyHigh – Flight Delay Prediction
+#  SkyHigh – Flight Delay Prediction
 
 SkyHigh is an end-to-end Machine Learning project that predicts the probability of flight delays using historical flight data. The project combines exploratory data analysis, feature engineering, machine learning pipelines, and model evaluation to build a robust flight delay prediction system.
 
-> 🚧 **Project Status:** In Development  
+>  **Project Status:** In Development  
 > Current Progress: Data Processing, EDA, Feature Engineering, Model Training & Evaluation Completed.
 
 ---
 
-## 📌 Problem Statement
+##  Problem Statement
 
 Flight delays can cause inconvenience to passengers and operational challenges for airlines. The goal of this project is to predict whether a scheduled flight is likely to be delayed based on historical flight information such as:
 
@@ -24,7 +24,7 @@ The final application will provide the **probability of delay** instead of only 
 
 ---
 
-## 📂 Project Structure
+##  Project Structure
 
 ```text
 SkyHigh/
@@ -54,7 +54,7 @@ SkyHigh/
 
 ---
 
-## 📊 Exploratory Data Analysis
+##  Exploratory Data Analysis
 
 EDA was performed to understand the characteristics of flight operations and identify patterns associated with delays.
 
@@ -76,7 +76,7 @@ The analysis includes:
 
 ---
 
-## ⚙️ Feature Engineering
+##  Feature Engineering
 
 The following features were engineered for model training:
 
@@ -91,7 +91,7 @@ Categorical variables were encoded using **One-Hot Encoding**, while numerical f
 
 ---
 
-## 🤖 Machine Learning Models
+##  Machine Learning Models
 
 The following models were trained and evaluated:
 
@@ -105,7 +105,7 @@ After comparison, **XGBoost** was selected as the final model.
 
 ---
 
-## 📈 Model Evaluation
+##  Model Evaluation
 
 Class imbalance was handled using **scale_pos_weight** in XGBoost.
 
@@ -125,7 +125,7 @@ The final model focuses on improving the detection of delayed flights while main
 
 ---
 
-## 🛠️ Tech Stack
+## Tech Stack
 
 - Python
 - Pandas
@@ -139,7 +139,7 @@ The final model focuses on improving the detection of delayed flights while main
 
 ---
 
-## 📌 Dataset
+##  Dataset
 
 The dataset used for this project contains historical flight records for the year 2024.
 
@@ -147,7 +147,7 @@ The dataset used for this project contains historical flight records for the yea
 
 ---
 
-## 🚀 Upcoming Features
+##  Upcoming Features
 
 - Production-ready project structure (`src/`)
 - Logging and exception handling
