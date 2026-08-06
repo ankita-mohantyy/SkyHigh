@@ -1,0 +1,16 @@
+__pycache__/
+.ipynb_checkpoints/
+*.pyc
+.env
+venv/
+
+# Large datasets
+*.csv
+
+# OS files
+.DS_Store
+
+artifacts/X_train.pkl
+artifacts/X_test.pkl
+artifacts/y_train.pkl
+artifacts/y_test.pkl
