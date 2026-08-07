@@ -176,7 +176,7 @@ Current Performance
 
 ---
 
-# 🔄 ML Pipeline
+# ML Pipeline
 
 ```text
 Raw Dataset
@@ -208,19 +208,19 @@ Flask Web App
 
 ---
 
-# 🌐 Web Application
+# Web Application
 
 The Flask application allows users to predict flight departure delay using only a few inputs:
 
-- 📅 Flight Date
-- ✈️ Airline
-- 🛫 Flight Route
+- Flight Date
+- Airline
+- Flight Route
 
 The application automatically retrieves the remaining flight information before generating the prediction.
 
 ---
 
-# 🛠️ Tech Stack
+# Tech Stack
 
 ### Programming
 
@@ -253,7 +253,7 @@ The application automatically retrieves the remaining flight information before 
 
 ---
 
-# 🚀 Future Improvements
+# Future Improvements
 
 - XGBoost Regressor
 - LightGBM Regressor
@@ -266,6 +266,6 @@ The application automatically retrieves the remaining flight information before 
 
 ---
 
-# 👩‍💻 Author
+# Author
 
 **Ankita Mohanty**
