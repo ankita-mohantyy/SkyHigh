@@ -168,9 +168,9 @@ Current Performance
 
 | Metric | Score |
 |---------|--------:|
-| MAE | ~21.75 |
-| RMSE | ~39.85 |
-| R² Score | ~0.032 |
+| MAE | ~21.62 |
+| RMSE | ~39.55 |
+| R² Score | ~0.034 |
 
 > The current baseline uses linear models. Tree-based ensemble models such as XGBoost and LightGBM will be explored to improve prediction performance.
 
