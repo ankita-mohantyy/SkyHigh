@@ -1,0 +1,4 @@
+[ 2026-08-06 23:39:24,478 ] INFO - Data ingestion started
+[ 2026-08-06 23:39:52,056 ] INFO - Dataset loaded successfully
+[ 2026-08-06 23:40:00,480 ] INFO - Train test split completed
+[ 2026-08-06 23:42:28,088 ] INFO - Train and test data saved

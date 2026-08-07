@@ -1,0 +1,6 @@
+[ 2026-08-07 00:47:31,417 ] INFO - Train and test data loaded
+[ 2026-08-07 00:47:38,611 ] INFO - Obtaining preprocessing object
+[ 2026-08-07 00:48:07,355 ] INFO - Applying preprocessing object
+[ 2026-08-07 00:48:07,874 ] INFO - Model training started
+[ 2026-08-07 00:49:26,395 ] INFO - Model training completed
+[ 2026-08-07 00:49:26,556 ] INFO - Model saved successfully

@@ -1,0 +1,4 @@
+[ 2026-08-07 00:25:49,039 ] INFO - Train and test data loaded
+[ 2026-08-07 00:25:49,042 ] INFO - Obtaining preprocessing object
+[ 2026-08-07 00:26:20,552 ] INFO - Applying preprocessing object
+[ 2026-08-07 00:26:20,925 ] INFO - Model training started

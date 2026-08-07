@@ -1,45 +1,68 @@
-#  SkyHigh – Flight Delay Prediction
+# SkyHigh – Predict Flight Arrival Delays
 
-SkyHigh is an end-to-end Machine Learning project that predicts the probability of flight delays using historical flight data. The project combines exploratory data analysis, feature engineering, machine learning pipelines, and model evaluation to build a robust flight delay prediction system.
+SkyHigh is an end-to-end Machine Learning project that predicts **flight departure delay (in minutes)** using historical flight data. The project follows a production-style ML workflow, including data ingestion, preprocessing, feature engineering, model training, prediction pipelines, and a Flask web application.
 
->  **Project Status:** In Development  
-> Current Progress: Data Processing, EDA, Feature Engineering, Model Training & Evaluation Completed.
+> **Project Status:** In Development  
+> Data Ingestion, Data Transformation, Feature Engineering, Model Training & Prediction Pipeline Completed.  
+> Flask UI Improvement, Model Improvement & Deployment in Progress.
 
 ---
 
-##  Problem Statement
+# Problem Statement
 
-Flight delays can cause inconvenience to passengers and operational challenges for airlines. The goal of this project is to predict whether a scheduled flight is likely to be delayed based on historical flight information such as:
+Flight delays disrupt travel plans and airline operations. This project aims to predict the **expected arrival delay (in minutes)** for a scheduled flight based on historical flight information.
 
+Instead of requiring users to enter numerous flight details, the application automatically retrieves the necessary flight information from the dataset using:
+
+- Flight Date
 - Airline
-- Origin Airport
-- Destination Airport
-- Departure Time
-- Arrival Time
-- Flight Distance
-- Flight Duration
-- Date-related features
+- Flight Route
 
-The final application will provide the **probability of delay** instead of only a binary prediction.
+The remaining features are populated automatically before making the prediction.
 
 ---
 
-##  Project Structure
+# Features
+
+- End-to-End Machine Learning Pipeline
+- Modular Project Structure
+- Data Ingestion Pipeline
+- Data Transformation Pipeline
+- Feature Engineering
+- Model Training & Evaluation
+- Prediction Pipeline
+- Custom Exception Handling
+- Logging
+- Flask Web Application
+- Searchable Flight Route Selection
+
+---
+
+# Project Structure
 
 ```text
 SkyHigh/
 │
+├── app.py
+├── requirements.txt
+├── setup.py
+├── README.md
+├── .gitignore
+│
 ├── artifacts/
+│   ├── train.csv
+│   ├── test.csv
+│   ├── preprocessor.pkl
 │   ├── best_model.pkl
 │   ├── final_model.pkl
-│   |__ preprocessor.pkl
+│   └── model.pkl
 │
 ├── data/
 │   ├── flight_cleaned.csv
 │   ├── flight_data_2024.csv
 │   └── flight_feature_readme.csv
 │
-├── notebook/
+├── notebooks/
 │   ├── 01_data_understanding.ipynb
 │   ├── 02_eda.ipynb
 │   ├── 03_feature_engineering.ipynb
@@ -48,117 +71,201 @@ SkyHigh/
 │   ├── 06_model_evaluation.ipynb
 │   └── catboost_info/
 │
-├── .gitignore
-└── README.md
+├── templates/
+│   └── index.html
+│
+└── src/
+    ├── __init__.py
+    ├── logger.py
+    ├── exception.py
+    ├── utils.py
+    ├── feature_engineering.py
+    │
+    ├── components/
+    │   ├── data_ingestion.py
+    │   ├── data_transformation.py
+    │   └── model_trainer.py
+    │
+    └── pipeline/
+        ├── train_pipeline.py
+        └── predict_pipeline.py
 ```
 
 ---
 
-##  Exploratory Data Analysis
+# Dataset
 
-EDA was performed to understand the characteristics of flight operations and identify patterns associated with delays.
+- Historical Flight Data (2024)
+- ~7 Million Flight Records
+- 35 Original Features
 
-The analysis includes:
+Some important attributes include:
 
-- Flight distribution by month
-- Flight distribution by airline
-- Flight distribution by day of week
-- Top origin airports
-- Top destination airports
-- Flight distance distribution
-- Scheduled departure hour distribution
-- Scheduled flight duration distribution
-- Target class distribution
-- Airline vs Delay Rate
-- Month vs Delay Rate
-- Day vs Delay Rate
-- Correlation Heatmap
+- Airline
+- Flight Date
+- Origin Airport
+- Destination Airport
+- Scheduled Departure Time
+- Scheduled Arrival Time
+- Flight Distance
+- Scheduled Elapsed Time
+- Arrival Delay (Target)
 
 ---
 
-##  Feature Engineering
+# Exploratory Data Analysis
 
-The following features were engineered for model training:
+The project includes extensive EDA covering:
+
+- Flight Distribution
+- Delay Distribution
+- Airline-wise Flight Analysis
+- Flight Distance Analysis
+- Scheduled Departure Time Analysis
+- Correlation Analysis
+- Missing Value Analysis
+- Outlier Detection
+- Feature Relationships
+
+---
+
+# Feature Engineering
+
+Engineered features include:
 
 - Departure Hour
 - Arrival Hour
-- Departure Period
+- Departure Time Bucket
 - Distance Category
 - Weekend Indicator
 - Route Feature
 
-Categorical variables were encoded using **One-Hot Encoding**, while numerical features were passed through appropriate preprocessing pipelines using **ColumnTransformer**.
+Categorical features are transformed using:
+
+- One-Hot Encoding
+
+Numerical features are processed using:
+
+- StandardScaler
+
+The preprocessing pipeline is built using **ColumnTransformer** and stored as `preprocessor.pkl`.
 
 ---
 
-##  Machine Learning Models
+# Machine Learning Models
 
-The following models were trained and evaluated:
+Models trained:
 
-- Logistic Regression
-- Decision Tree
-- Random Forest
-- CatBoost
-- XGBoost
+- Linear Regression
+- Ridge Regression
+- Lasso Regression
 
-After comparison, **XGBoost** was selected as the final model.
+Current Best Model:
 
----
+**Ridge Regression**
 
-##  Model Evaluation
-
-Class imbalance was handled using **scale_pos_weight** in XGBoost.
-
-Different probability thresholds were evaluated before selecting the final model.
-
-### Final Performance
+Current Performance
 
 | Metric | Score |
-|---------|------:|
-| Accuracy | 66% |
-| Precision | 32% |
-| Recall | 66% |
-| F1 Score | 43% |
-| ROC-AUC | 71% |
+|---------|--------:|
+| MAE | ~21.75 |
+| RMSE | ~39.85 |
+| R² Score | ~0.032 |
 
-The final model focuses on improving the detection of delayed flights while maintaining good overall discriminative performance.
+> The current baseline uses linear models. Tree-based ensemble models such as XGBoost and LightGBM will be explored to improve prediction performance.
 
 ---
 
-## Tech Stack
+# 🔄 ML Pipeline
+
+```text
+Raw Dataset
+      │
+      ▼
+Data Ingestion
+      │
+      ▼
+Data Transformation
+      │
+      ▼
+Feature Engineering
+      │
+      ▼
+Preprocessing Pipeline
+      │
+      ▼
+Model Training
+      │
+      ▼
+model.pkl
+      │
+      ▼
+Prediction Pipeline
+      │
+      ▼
+Flask Web App
+```
+
+---
+
+# 🌐 Web Application
+
+The Flask application allows users to predict flight departure delay using only a few inputs:
+
+- 📅 Flight Date
+- ✈️ Airline
+- 🛫 Flight Route
+
+The application automatically retrieves the remaining flight information before generating the prediction.
+
+---
+
+# 🛠️ Tech Stack
+
+### Programming
 
 - Python
+
+### Data Processing
+
 - Pandas
 - NumPy
-- Matplotlib
+
+### Machine Learning
+
 - Scikit-learn
-- XGBoost
-- CatBoost
-- Jupyter Notebook
 - Joblib
 
----
+### Visualization
 
-##  Dataset
+- Matplotlib
+- Seaborn
 
-The dataset used for this project contains historical flight records for the year 2024.
+### Backend
 
-> **Note:** The complete dataset is not included in this repository due to its large size. It can be downloaded from the original source.
+- Flask
 
----
+### Development
 
-##  Upcoming Features
-
-- Production-ready project structure (`src/`)
-- Logging and exception handling
-- Prediction pipeline
-- Flask web application
-- Docker support
-- Deployment on Render
-- Interactive UI for predicting flight delays
+- VS Code
+- Git
+- GitHub
 
 ---
 
-## 📬 Author
+# 🚀 Future Improvements
+
+- XGBoost Regressor
+- LightGBM Regressor
+- Hyperparameter Tuning
+- Docker Support
+- CI/CD Pipeline
+- Cloud Deployment
+- Interactive Dashboard
+- Flight Delay Analytics
+
+---
+
+# 👩‍💻 Author
 
 **Ankita Mohanty**

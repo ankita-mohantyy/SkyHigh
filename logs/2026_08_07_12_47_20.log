@@ -1,0 +1,8 @@
+[ 2026-08-07 12:47:20,410 ] INFO - Data ingestion started
+[ 2026-08-07 12:47:47,731 ] INFO - Dataset loaded successfully
+[ 2026-08-07 12:48:00,587 ] INFO - Train test split completed
+[ 2026-08-07 12:49:17,622 ] INFO - Train and test data saved
+[ 2026-08-07 12:49:41,678 ] INFO - Train and test data loaded
+[ 2026-08-07 12:49:47,615 ] INFO - Obtaining preprocessing object
+[ 2026-08-07 12:50:14,542 ] INFO - Applying preprocessing object
+[ 2026-08-07 12:50:14,987 ] INFO - Model training started

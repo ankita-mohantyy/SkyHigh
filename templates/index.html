@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+
+    <title>SkyHigh Flight Delay Predictor</title>
+
+    <style>
+
+        body{
+
+            font-family:Arial;
+             background:linear-gradient(
+                180deg,
+                #87CEEB 0%,
+                #B0E0E6 40%,
+                #FFFFFF 100%
+            );
+
+            width:700px;
+            margin:auto;
+
+            padding-top:40px;
+
+        }
+
+        input,
+        select{
+
+            width:100%;
+            padding:10px;
+            margin:8px 0;
+
+            border:1px solid #ccc;
+
+            border-radius:5px;
+
+            font-size:16px;
+
+        }
+
+        button{
+
+            width:100%;
+            padding:12px;
+
+            background:#007BFF;
+            color:white;
+
+            border:none;
+
+            font-size:18px;
+
+            cursor:pointer;
+
+        }
+
+        h1{
+
+            text-align:center;
+
+        }
+
+        h2{
+
+            color:rgb(7, 10, 7);
+            text-align:center;
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<h1>SkyHigh Flight Delay Predictor</h1>
+
+<form action="/predict" method="post">
+
+<label>Month</label>
+
+<select id="month" name="month" required>
+
+    <option value="">Select Month</option>
+
+    {% for value, name in months %}
+
+        <option value="{{ value }}">
+            {{ name }}
+        </option>
+
+    {% endfor %}
+
+</select>
+
+<label>Day</label>
+
+<select id="day" name="day" required>
+
+<option value="">Select Day</option>
+
+{% for day in days %}
+
+<option value="{{day}}">
+    {{day}}
+</option>
+
+{% endfor %}
+
+</select>
+
+<label>Airline</label>
+
+<select id="airline" name="op_unique_carrier" required>
+
+<option value="">Select Date First</option>
+
+</select>
+
+<label>Route</label>
+
+<select id="route" name="route" required>
+    <option value="">Select Airline First</option>
+</select>
+
+<button type="submit">
+
+Predict Delay
+
+</button>
+
+</form>
+
+<h2>
+
+{% if prediction %}
+
+<div class="prediction-box">
+
+    <h2>Prediction Summary</h2>
+
+    <p><strong>Airline:</strong> {{ selected_airline }}</p>
+
+    <p><strong>Route:</strong> {{ selected_route }}</p>
+
+    <hr>
+
+    <h3>
+        Predicted Arrival Delay:
+        <span style="color: rgb(2, 3, 2);">
+            {{ "%.2f"|format(prediction) }} minutes
+        </span>
+    </h3>
+
+</div>
+
+{% endif %}
+
+</h2>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+
+<script>
+$(document).ready(function () {
+
+    $("#route").select2({
+        placeholder: "Search Route",
+        width: "100%"
+    });
+
+    // Load airlines after selecting month and day
+    $("#month, #day").change(function () {
+
+        let month = $("#month").val();
+        let day = $("#day").val();
+
+        if (!month || !day)
+            return;
+
+        $.getJSON(`/get_airlines/${month}/${day}`, function (data) {
+
+            $("#airline").empty();
+
+            $("#airline").append(
+                '<option value="">Select Airline</option>'
+            );
+
+            data.forEach(function(airline){
+
+                $("#airline").append(
+
+                    `<option value="${airline.value}">
+                        ${airline.label}
+                    </option>`
+
+                );
+
+            });
+
+            $("#route").empty();
+
+        });
+
+    });
+
+    // Load routes after airline selection
+    $("#airline").change(function () {
+
+        let month = $("#month").val();
+        let day = $("#day").val();
+        let airline = $(this).val();
+
+        $.getJSON(
+
+            `/get_routes/${month}/${day}/${airline}`,
+
+            function (data) {
+
+                $("#route").empty();
+
+                data.forEach(function (route) {
+
+                    $("#route").append(
+                        new Option(route.label, route.value)
+                    );
+
+                });
+
+                $("#route").trigger("change");
+
+            }
+
+        );
+
+    });
+
+});
+</script>
+
+</body>
+
+</html>
