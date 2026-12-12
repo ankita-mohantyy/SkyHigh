@@ -5,7 +5,9 @@ __pycache__/
 venv/
 
 # Large datasets
+data/*.csv
 *.csv
+logs/
 
 # OS files
 .DS_Store

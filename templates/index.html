@@ -4,7 +4,7 @@
 <head>
     <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
 
-    <title>SkyHigh Flight Delay Predictor</title>
+    <title>SkyHigh Flight Delay Classifier</title>
 
     <style>
 
@@ -75,7 +75,7 @@
 
 <body>
 
-<h1>SkyHigh Flight Delay Predictor</h1>
+<h1>SkyHigh Flight Delay Classifier</h1>
 
 <form action="/predict" method="post">
 
@@ -127,15 +127,19 @@
 
 <button type="submit">
 
-Predict Delay
+Classify Delay
 
 </button>
 
 </form>
 
+{% if error_message %}
+<p role="alert" style="color: #a00000;">{{ error_message }}</p>
+{% endif %}
+
 <h2>
 
-{% if prediction %}
+{% if prediction is not none %}
 
 <div class="prediction-box">
 
@@ -147,12 +151,11 @@ Predict Delay
 
     <hr>
 
-    <h3>
-        Predicted Arrival Delay:
-        <span style="color: rgb(2, 3, 2);">
-            {{ "%.2f"|format(prediction) }} minutes
-        </span>
-    </h3>
+    <h3>{{ prediction.label }}</h3>
+    <p>
+        Delay probability:
+        <strong>{{ "%.2f"|format(prediction.probability * 100) }}%</strong>
+    </p>
 
 </div>
 
